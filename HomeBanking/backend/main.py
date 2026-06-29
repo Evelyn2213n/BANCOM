@@ -17,10 +17,14 @@ app = FastAPI(
     "operaciones del cliente del portal (dcliente / usuarios_homebanking).",
     version="1.0.0",
 )
-
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=settings.cors_origins_list,
+    allow_origins=[
+        "http://localhost:5173",
+        "http://localhost:5174",
+        "https://bancom-core-financiero.vercel.app",  # Sin el '/' al final
+        "https://bancom-homebanking.vercel.app"       # Sin el '/' al final
+    ],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
